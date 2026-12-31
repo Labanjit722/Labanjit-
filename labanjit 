@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labanjit | Personal Website</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Trebuchet MS",system-ui,sans-serif;background:#06153d;color:#eaf4ff;text-align:center;line-height:1.6;min-height:100vh;overflow-x:hidden}
+/* lighting: drifting aurora + a light that follows your finger */
+body::before{content:"";position:fixed;inset:-40%;z-index:-2;background:radial-gradient(circle at 30% 30%,#0af6 0,transparent 30%),radial-gradient(circle at 70% 60%,#74f6 0,transparent 30%),radial-gradient(circle at 45% 75%,#0fd4 0,transparent 25%);animation:drift 14s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(220px at var(--x,50%) var(--y,30%),#6cf4,transparent)}
+@keyframes drift{to{transform:rotate(25deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+section{max-width:520px;margin:auto;padding:32px 16px}
+h1{font-size:2.6rem;text-shadow:0 0 20px #3cf}
+#photo{width:170px;height:170px;border-radius:50%;margin:0 auto 16px;border:3px solid #6df;box-shadow:0 0 35px #3cf;display:grid;place-items:center;font-size:4rem;overflow:hidden}
+#photo img{width:100%;height:100%;object-fit:cover}
+button,a.btn{font:inherit;color:#fff;background:#1550c8;border:1px solid #6df;border-radius:10px;padding:8px 14px;margin:4px;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:#0a9ad8;box-shadow:0 0 16px #3cf}
+canvas{width:100%;max-width:360px;background:#020a22;border-radius:12px;touch-action:none}
+.grid{display:grid;gap:6px;max-width:320px;margin:8px auto}
+.grid button{aspect-ratio:1;margin:0;font-size:2rem;padding:0}
+#msg{min-height:1.6em;margin:8px 0}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:#6df;box-shadow:0 0 12px #6df;z-index:9}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#sky i{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#aef;box-shadow:0 0 10px #6df;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-110vh)}}
+h1{font-size:clamp(3rem,15vw,5rem);perspective:600px}
+h1 span{display:inline-block;animation:flip 1s both,wave 2s ease-in-out infinite,hue 4s linear infinite;animation-delay:calc(var(--i)*.15s),calc(1s + var(--i)*.15s),calc(var(--i)*-.4s);text-shadow:0 1px #27a,0 2px #269,0 3px #258,0 4px #147,0 0 25px #3cf}
+@keyframes flip{from{opacity:0;transform:rotateY(180deg) translateY(-60px) scale(2)}}
+@keyframes wave{50%{transform:translateY(-12px) rotateX(20deg)}}
+@keyframes hue{50%{color:#7ff}75%{color:#c9f}}
+#photo{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px);box-shadow:0 0 60px #6df}}
+.reveal{opacity:0;transform:translateY(60px) rotateX(20deg);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+.card{background:#0d2a6e99;border:1px solid #6df8;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 10px 0 #020a22,0 0 25px #3cf5;transition:transform .2s}
+.card:hover,.card:active{transform:perspective(600px) rotateX(8deg) scale(1.04)}
+#stage{perspective:800px}
+#stage canvas{transform:rotateX(18deg);box-shadow:0 14px 0 #0a2f7a,0 30px 35px #000a}
+.grid button,#menu button{box-shadow:0 6px 0 #082766;transition:transform .2s}
+.grid button:active,#menu button:active{transform:translateY(5px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#top{position:sticky;top:0;z-index:8;background:#06153dee;padding:6px;display:flex;justify-content:center;flex-wrap:wrap}
+#top a{padding:4px 10px}
+section{scroll-margin-top:60px}
+video{width:100%;border-radius:14px;box-shadow:0 0 30px #3cf8}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:20}
+.pop{animation:pop .5s}
+@keyframes pop{50%{filter:brightness(1.8)}}
+#big{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:30}
+#big img{max-width:92%;max-height:85%;border-radius:14px;animation:pop .5s}
+#stage .grid button{touch-action:manipulation}
+#flag{position:fixed;top:58px;right:6px;width:66px;z-index:9;pointer-events:none;padding:3px;border-radius:12px;background:#ffffff1a;border:1px solid #fff6;box-shadow:0 0 14px #6df8}
+#buddy{position:fixed;bottom:4px;left:0;width:70px;z-index:19;cursor:pointer;animation:walk 16s linear infinite}
+@keyframes walk{0%{left:0;transform:scaleX(1)}49%{transform:scaleX(1)}50%{left:calc(100% - 70px);transform:scaleX(-1)}99%{transform:scaleX(-1)}100%{left:0}}
+#buddy .body{animation:hop .6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-7px)}}
+#buddy .arm{transform-origin:66px 56px;animation:hi .7s ease-in-out infinite alternate}
+@keyframes hi{to{transform:rotate(-40deg)}}
+#buddy .eye{transform-origin:40px 40px;animation:blink 3s infinite}
+@keyframes blink{95%{transform:scaleY(.1)}}
+#bubble{position:fixed;bottom:88px;left:12px;z-index:19;background:#fff;color:#06153d;padding:6px 12px;border-radius:14px;display:none}
+#login{position:fixed;top:4px;right:4px;z-index:25}
+#top{padding-right:90px!important;min-height:52px}
+#feed img,#feed video{width:100%;border-radius:12px}
+input{font:inherit;width:100%;padding:8px;margin:4px 0;border-radius:8px;border:1px solid #6df}
+body{background:linear-gradient(130deg,#06153d,#0b3a8f,#1a1066,#0369a1,#06153d);background-size:400% 400%;animation:shine 12s ease infinite}
+@keyframes shine{50%{background-position:100% 100%}}
+#sky i:nth-child(3n){background:#fff;box-shadow:0 0 18px 5px #fff8}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff4,transparent);animation:gloss 3.5s infinite;pointer-events:none}
+@keyframes gloss{60%,100%{left:130%}}
+footer{padding-bottom:110px}
+</style>
+</head>
+<body>
+<canvas id="flag" width="360" height="260" role="img" aria-label="Flag of India"></canvas>
+<div id="bar"></div><div id="bubble"></div>
+<svg id="buddy" viewBox="0 0 90 100" role="button" aria-label="Robot buddy"><g class="body">
+<path d="M45 18V6" stroke="#9ef" stroke-width="3"/><circle cx="45" cy="6" r="5" fill="#fd4"/>
+<rect x="20" y="18" width="50" height="40" rx="16" fill="#e8f6ff"/><rect x="26" y="28" width="38" height="22" rx="10" fill="#06153d"/>
+<g class="eye" fill="#5ff"><circle cx="37" cy="39" r="4"/><circle cx="53" cy="39" r="4"/></g>
+<rect x="28" y="60" width="34" height="26" rx="10" fill="#3aa0ff"/><circle cx="45" cy="72" r="6" fill="#fd4"/>
+<path class="arm" d="M62 66 78 52" stroke="#e8f6ff" stroke-width="7" stroke-linecap="round"/><path d="M28 66 16 78" stroke="#e8f6ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M36 86v10M54 86v10" stroke="#e8f6ff" stroke-width="8" stroke-linecap="round"/></g></svg><button id="login">Login</button><div id="big" onclick="this.style.display='none'"><img alt="Large photo"></div><div id="sky"></div>
+<nav id="top"><a class="btn" href="#photos">📷 Photo</a><a class="btn" href="#games">🎮 Games</a><a class="btn" href="#social">🌐 Social</a></nav>
+<section>
+  <!-- Put your picture in the same folder and name it photo.jpg -->
+  <div id="photo"><img src="photo.jpg" alt="Labanjit" onerror="this.parentNode.textContent='L'"></div>
+  <h1 aria-label="Labanjit"></h1>
+  <p id="type">&nbsp;</p>
+  <a class="btn" href="https://www.instagram.com/Laban_jit/" target="_blank" rel="noopener">Follow me on Instagram @Laban_jit</a>
+</section>
+
+<section class="reveal"><h2>About Me</h2><div class="card">Hi, I am Labanjit. I love creating content and telling stories.</div></section>
+<section class="reveal"><h2>What I Do</h2>
+  <div class="card">🎬 Content Creation</div><div class="card">📖 Storytelling</div><div class="card">🎮 Games and Fun</div></section>
+<section class="reveal"><h2>Today</h2><div class="card" id="clock"></div>
+  <button id="theme">🎨 Change colour</button><button id="share">🔗 Share</button></section>
+<section class="reveal" id="photos"><h2>My Gallery</h2>
+  <!-- add photo1.jpg, photo2.jpg, photo3.jpg in the same folder -->
+  <div class="grid" id="gallery"></div></section>
+
+<section id="posts"><h2>My Posts</h2>
+  <div class="card" id="auth" hidden><input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ characters)"><button id="in">Log in</button><button id="up">Sign up</button></div>
+  <div class="card" id="upload" hidden><input id="file" type="file" accept="image/*,video/*"><input id="caption" placeholder="Caption"><button id="send">Post</button></div>
+  <div id="feed">Posts will appear here.</div></section>
+<section id="games">
+  <h2>Play Games</h2>
+  <nav id="menu"></nav>
+  <p id="msg">Choose a game.</p>
+  <div id="stage"></div>
+</section>
+
+<section class="reveal" id="social"><h2>Social Media</h2><div class="card">Message me on Instagram: <a class="btn" href="https://www.instagram.com/Laban_jit/" target="_blank" rel="noopener">@Laban_jit</a></div></section>
+<button onclick="scrollTo({top:0,behavior:'smooth'})">⬆ Back to top</button>
+<footer>© 2026 Labanjit</footer>
+
+<script>
+addEventListener('pointermove',e=>{document.body.style.setProperty('--x',e.clientX+'px');document.body.style.setProperty('--y',e.clientY+'px')});
+const stage=document.getElementById('stage'),say=t=>document.getElementById('msg').textContent=t;
+let timers=[],keys=null;
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),every=(f,ms)=>{const i=setInterval(f,ms);timers.push(i);return i};
+const rnd=n=>Math.floor(Math.random()*n);
+function canvas(){const c=document.createElement('canvas');c.width=c.height=360;stage.append(c);return [c,c.getContext('2d')]}
+function btn(text,fn,box=stage){const b=document.createElement('button');b.textContent=text;b.onclick=fn;box.append(b);return b}
+function grid(cols){const d=document.createElement('div');d.className='grid';d.style.gridTemplateColumns=`repeat(${cols},1fr)`;stage.append(d);return d}
+
+/* 1. Snake */
+function snake(){
+  const [c,g]=canvas();let s=[[5,9]],d=[1,0],next=d,go=false,food=[12,9],score=0;
+  const turn=(x,y)=>{go=true;if(x!==-d[0]||y!==-d[1])next=[x,y]};
+  keys=k=>({ArrowUp:()=>turn(0,-1),ArrowDown:()=>turn(0,1),ArrowLeft:()=>turn(-1,0),ArrowRight:()=>turn(1,0)}[k]?.());
+  const pad=document.createElement('div');stage.append(pad);
+  [['◀',-1,0],['▲',0,-1],['▼',0,1],['▶',1,0]].forEach(([t,x,y])=>btn(t,()=>turn(x,y),pad));
+  let sx,sy;c.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};
+  c.onpointerup=e=>{const x=e.clientX-sx,y=e.clientY-sy;if(Math.hypot(x,y)>20)Math.abs(x)>Math.abs(y)?turn(Math.sign(x),0):turn(0,Math.sign(y))};
+  say('Swipe on the board. Score: 0');
+  const loop=every(()=>{
+    d=next;const h=go?[(s[0][0]+d[0]+18)%18,(s[0][1]+d[1]+18)%18]:s.shift();
+    if(s.some(p=>p[0]===h[0]&&p[1]===h[1])){clearInterval(loop);return say('Game over! Score: '+score)}
+    s.unshift(h);
+    if(h[0]===food[0]&&h[1]===food[1]){say('Score: '+ ++score);do food=[rnd(18),rnd(18)];while(s.some(p=>p[0]===food[0]&&p[1]===food[1]))}else if(go)s.pop();
+    g.clearRect(0,0,360,360);
+    g.fillStyle='#f66';g.fillRect(food[0]*20,food[1]*20,18,18);
+    s.forEach(p=>{g.fillStyle='#176';g.fillRect(p[0]*20+2,p[1]*20+3,18,18);g.fillStyle='#4fd';g.fillRect(p[0]*20,p[1]*20,17,16)});
+  },160);
+}
+
+/* 2. Hide and Seek */
+function hide(){
+  const spot=rnd(9);let tries=3,over=false;const box=grid(3);
+  say('Someone is hiding! You have 3 tries.');
+  for(let i=0;i<9;i++){const b=btn('📦',()=>{
+    if(over||b.textContent!=='📦')return;
+    if(i===spot){b.textContent='🙋';over=true;return say('You found me! You win.')}
+    b.textContent='❌';
+    if(--tries)return say(`Not here. Try ${i<spot?'later':'earlier'} boxes. Tries: ${tries}`);
+    over=true;box.children[spot].textContent='🙋';say('You lose! Tap the game name to retry.');
+  },box)}
+}
+
+/* 3. Ludo: you (red) vs computer (yellow) */
+function ludo(){
+  const [c,g]=canvas(),U=24;
+  const P=[];const line=(x,y,dx,dy,n)=>{for(let i=0;i<n;i++)P.push([x+dx*i,y+dy*i])};
+  line(1,6,1,0,5);line(6,5,0,-1,6);line(7,0,0,0,1);line(8,0,0,1,6);line(9,6,1,0,6);line(14,7,0,0,1);line(14,8,-1,0,6);line(8,9,0,1,6);line(7,14,0,0,1);line(6,14,0,-1,6);line(5,8,-1,0,6);line(0,7,0,0,1);line(0,6,0,0,1);
+  const safe=[0,8,13,21,26,34,39,47],start=[0,26],col=['#f44','#fc2'];
+  const T=[[-1,-1,-1,-1],[-1,-1,-1,-1]];let turn=0,die=0;
+  const cell=(pl,p,i)=>p<0?[(pl?10:2)+(i%2)*2,(pl?10:2)+(i>1)*2]:p<51?P[(start[pl]+p)%52]:p<56?[pl?13-(p-51):1+(p-51),7]:[pl?8:6,7];
+  const can=(pl,p)=>p<0?die===6:p+die<=56;
+  const roll=btn('Roll dice',()=>{if(turn===0&&!die)throwDie()});
+  function draw(){
+    g.fillStyle='#dceaff';g.fillRect(0,0,360,360);
+    g.fillStyle='#f99';g.fillRect(0,0,144,144);g.fillStyle='#fd6';g.fillRect(216,216,144,144);
+    g.strokeStyle='#468';P.forEach(([x,y],i)=>{if(safe.includes(i)){g.fillStyle='#9cf';g.fillRect(x*U,y*U,U,U)}g.strokeRect(x*U,y*U,U,U)});
+    for(let pl=0;pl<2;pl++){
+      for(let p=51;p<56;p++){const [x,y]=cell(pl,p);g.fillStyle=col[pl];g.fillRect(x*U,y*U,U,U)}
+      T[pl].forEach((p,i)=>{const [x,y]=cell(pl,p,i);g.shadowColor='#0009';g.shadowOffsetY=5;g.beginPath();g.arc(x*U+12+(i-1.5)*(p<0?0:3),y*U+12,9,0,7);g.fillStyle=col[pl];g.fill();g.strokeStyle='#000';g.stroke();g.shadowColor='transparent'});
+    }
+  }
+  function throwDie(){
+    die=1+rnd(6);const m=[0,1,2,3].filter(i=>can(turn,T[turn][i]));
+    say(`${turn?'Computer':'You'} rolled ${die}`);
+    if(!m.length&&!turn&&die!==6)say(`You rolled ${die}. You need a 6 to start.`);
+    if(!m.length)return later(()=>end(false),900);
+    if(turn)later(()=>move(m.sort((a,b)=>T[1][b]-T[1][a])[0]),900);
+    else if(m.length===1)later(()=>move(m[0]),500);
+    else say(`You rolled ${die}. Tap a red token.`);
+  }
+  function move(i){
+    const p=T[turn][i]<0?0:T[turn][i]+die;T[turn][i]=p;let hit=false;
+    if(p<51){const at=(start[turn]+p)%52,o=1-turn;
+      if(!safe.includes(at))T[o].forEach((q,j)=>{if(q>=0&&q<51&&(start[o]+q)%52===at){T[o][j]=-1;hit=true}})}
+    draw();
+    if(T[turn].every(q=>q===56)){die=9;return say(turn?'Computer wins!':'You win!')}
+    end(die===6||hit);
+  }
+  function end(again){if(!again)turn=1-turn;die=0;if(turn)later(throwDie,900);else later(()=>{if(!die)say('Your turn. Roll the dice.')},900)}
+  c.onclick=e=>{
+    if(turn||!die||die>6)return;const x=e.offsetX/c.clientWidth*15,y=e.offsetY/c.clientHeight*15;
+    const i=T[0].findIndex((p,i)=>{const [a,b]=cell(0,p,i);return can(0,p)&&Math.hypot(a+.5-x,b+.5-y)<1.3});
+    if(i>=0)move(i);
+  };
+  draw();say('Your turn. Roll the dice.');
+}
+
+/* 4. Photo Pairs */
+function pairs(){
+  const cards='🐶🐱🦊🐼🦁🐸🐵🦄';const deck=[...cards,...cards].sort(()=>Math.random()-.5);
+  const box=grid(4);let open=[],found=0,moves=0;say('Match all the pairs.');
+  deck.forEach(e=>{const b=btn('?',()=>{
+    if(open.length>1||b.textContent!=='?')return;
+    b.textContent=e;open.push(b);if(open.length<2)return;
+    moves++;
+    if(open[0].textContent===open[1].textContent){open=[];say(++found===8?`You win in ${moves} moves!`:`Pairs: ${found}/8`)}
+    else later(()=>{open.forEach(x=>x.textContent='?');open=[]},700);
+  },box)});
+}
+
+/* 5. Fire Shooter */
+function fire(){
+  const [c,g]=canvas();let x=180,shots=[],foes=[],score=0,n=0,life=3;
+  const aim=e=>{x=e.offsetX/c.clientWidth*360};
+  c.onpointermove=c.onpointerdown=aim;
+  say('Slide your finger to move. Score: 0');
+  const loop=every(()=>{
+    if(n%8===0)shots.push({x,y:320});
+    if(n++%30===0)foes.push({x:20+rnd(320),y:-20});
+    shots.forEach(s=>s.y-=9);foes.forEach(f=>f.y+=2+score/20);
+    foes.forEach(f=>shots.forEach(s=>{if(!f.dead&&!s.dead&&Math.hypot(f.x-s.x,f.y-s.y)<20){f.dead=s.dead=true;say('Score: '+ ++score)}}));
+    shots=shots.filter(s=>!s.dead&&s.y>0);foes=foes.filter(f=>!f.dead);
+    g.clearRect(0,0,360,360);g.font='28px sans-serif';g.textAlign='center';
+    shots.forEach(s=>{g.fillStyle='#fa3';g.beginPath();g.arc(s.x,s.y,5,0,7);g.fill()});
+    foes.forEach(f=>g.fillText('👾',f.x,f.y+10));g.fillText('🚀',x,345);
+    foes=foes.filter(f=>{if(f.y<=330)return true;life--;say(`Lives: ${life}  Score: ${score}`);return false});
+    g.fillText('❤️'.repeat(Math.max(life,0)),55,30);
+    if(life<=0){clearInterval(loop);say('Game over! Score: '+score+'. Tap Fire Game to retry.')}
+  },30);
+}
+
+[['1. Snake',snake],['2. Hide Game',hide],['3. Ludo',ludo],['4. Photo Pairs',pairs],['5. Fire Game',fire]].forEach(([name,game])=>{
+  const b=btn(name,()=>{
+    timers.forEach(clearTimeout);timers=[];keys=null;stage.innerHTML='';
+    document.querySelectorAll('#menu button').forEach(x=>x.classList.toggle('on',x===b));game();stage.scrollIntoView({behavior:'smooth',block:'center'});
+  },document.getElementById('menu'));
+});
+addEventListener('keydown',e=>{if(keys&&e.key.startsWith('Arrow')){e.preventDefault();keys(e.key)}});
+document.querySelector('h1').innerHTML=[...'Labanjit'].map((l,i)=>`<span style="--i:${i}">${l}</span>`).join('');
+const words=['Welcome to my world','Content Creator','Storyteller'];let w=0,k=0,back=false;
+(function type(){const t=words[w];k+=back?-1:1;document.getElementById('type').textContent=t.slice(0,k)||'\u00a0';
+if(k===t.length)back=true;else if(!k){back=false;w=(w+1)%words.length}
+setTimeout(type,k===t.length?1500:90)})();
+for(let i=0;i<35;i++){const d=document.createElement('i');d.style.cssText=`left:${rnd(100)}%;animation-duration:${6+rnd(10)}s;animation-delay:-${rnd(10)}s`;document.getElementById('sky').append(d)}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')));
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>{document.getElementById('bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'});
+[1,2,3].forEach(n=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="photo${n}.jpg" alt="Photo ${n}" style="width:100%" onerror="this.replaceWith('📷')">`;document.getElementById('gallery').append(d)});
+document.getElementById('gallery').style.gridTemplateColumns='repeat(3,1fr)';
+// touch sparks, vibration and pop animation
+addEventListener('pointerdown',e=>{
+  for(let i=0;i<10;i++){const d=document.createElement('i');d.className='spark';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:hsl(${rnd(360)} 100% 65%)`;document.body.append(d);
+    const a=i*.63;d.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*60}px,${Math.sin(a)*60}px) scale(0)`,opacity:0}],500).onfinish=()=>d.remove()}
+  const b=e.target.closest('button');if(b){navigator.vibrate?.(25);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+});
+// tap a gallery photo to open it large
+document.getElementById('gallery').onclick=e=>{if(e.target.tagName!=='IMG')return;const v=document.getElementById('big');v.firstChild.src=e.target.src;v.style.display='grid'};
+const tick=()=>document.getElementById('clock').textContent=new Date().toLocaleString('en-IN',{dateStyle:'full',timeStyle:'medium'});tick();setInterval(tick,1000);
+let hue=0;document.getElementById('theme').onclick=()=>{hue=(hue+60)%360;document.querySelectorAll('section,#top').forEach(e=>e.style.filter=hue?`hue-rotate(${hue}deg)`:'')};
+document.getElementById('share').onclick=async()=>{try{navigator.share?await navigator.share({title:document.title,url:location.href}):(await navigator.clipboard.writeText(location.href),alert('Link copied'))}catch(e){}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// waving 3D flag: draw it flat, then bend and shade it strip by strip
+(()=>{const flat=document.createElement('canvas');flat.width=300;flat.height=200;const f=flat.getContext('2d');
+['#FF9933','#fff','#138808'].forEach((c,i)=>{f.fillStyle=c;f.fillRect(0,i*200/3,300,67)});
+f.strokeStyle='#000080';f.lineWidth=2.5;f.beginPath();f.arc(150,100,30,0,7);for(let i=0;i<24;i++){f.moveTo(150,100);f.lineTo(150+30*Math.cos(i*Math.PI/12),100+30*Math.sin(i*Math.PI/12))}f.stroke();
+const o=document.getElementById('flag').getContext('2d');
+(function wave(t){o.clearRect(0,0,360,260);o.fillStyle='#fc6';o.fillRect(22,10,10,250);
+for(let x=0;x<300;x+=2){const a=x/45-t/220,y=30+Math.sin(a)*18*x/300,l=Math.cos(a)*x/300;
+o.drawImage(flat,x,0,2,200,32+x,y,2.5,200);o.fillStyle=l>0?`rgba(255,255,255,${l*.35})`:`rgba(0,0,0,${-l*.35})`;o.fillRect(32+x,y,2,200)}
+requestAnimationFrame(wave)})(0)})();
+
+// ===== Login and posts: paste your Supabase details here =====
+const URL_='PASTE_PROJECT_URL',KEY='PASTE_ANON_KEY',OWNER='YOUR_EMAIL@example.com';
+const $=id=>document.getElementById(id);
+const db=URL_.startsWith('http')&&window.supabase?window.supabase.createClient(URL_,KEY):null;
+let user=null;
+const check=({error})=>{if(error)alert(error.message);return !error};
+$('login').onclick=()=>{if(!db)return alert('Login is not set up yet.');if(user)return db.auth.signOut();$('auth').hidden=false;$('auth').scrollIntoView({block:'center'})};
+const creds=()=>({email:$('email').value.trim(),password:$('pass').value});
+$('in').onclick=async()=>check(await db.auth.signInWithPassword(creds()));
+$('up').onclick=async()=>{const name=prompt('Your name');if(name&&check(await db.auth.signUp({...creds(),options:{data:{name},emailRedirectTo:location.href}})))alert('Check your email to confirm, then log in.')};
+async function load(){
+  const r=await db.from('posts').select('*,likes(user_id),comments(*)').order('created_at',{ascending:false});if(!check(r))return;
+  $('feed').textContent=r.data.length?'':'No posts yet.';
+  r.data.forEach(p=>{
+    const card=document.createElement('div');card.className='card';$('feed').append(card);
+    const url=db.storage.from('media').getPublicUrl(p.path).data.publicUrl;
+    const m=document.createElement(p.kind);m.src=url;if(p.kind==='video'){m.controls=true;m.playsInline=true;m.setAttribute('controlslist','nodownload')}card.append(m);
+    const line=t=>{const d=document.createElement('p');d.textContent=t;card.append(d)};
+    line(p.caption||'');line(`❤️ ${p.likes.length}`);
+    p.comments.forEach(c=>line(`${c.name}: ${c.body}`));
+    if(!user)return line('Log in to like, comment, share and download.');
+    const mine=p.likes.some(l=>l.user_id===user.id);
+    btn(mine?'💔 Unlike':'❤️ Like',async()=>{check(await(mine?db.from('likes').delete().match({post_id:p.id,user_id:user.id}):db.from('likes').insert({post_id:p.id})));load()},card);
+    btn('💬 Comment',async()=>{const body=prompt('Your comment');if(body&&check(await db.from('comments').insert({post_id:p.id,body,name:user.user_metadata.name})))load()},card);
+    btn('🔗 Share',()=>navigator.share?navigator.share({url}).catch(()=>{}):navigator.clipboard.writeText(url).then(()=>alert('Link copied')),card);
+    btn('⬇ Download',()=>location.href=url+'?download',card);
+    if(user.email===OWNER)btn('🗑 Delete',async()=>{if(confirm('Delete this post?')&&check(await db.from('posts').delete().eq('id',p.id)))load()},card);
+  });
+}
+$('send').onclick=async()=>{
+  const f=$('file').files[0];if(!f)return alert('Choose a photo or video.');
+  const path=Date.now()+'.'+f.name.split('.').pop();$('send').disabled=true;
+  if(check(await db.storage.from('media').upload(path,f))&&check(await db.from('posts').insert({path,kind:f.type.startsWith('video')?'video':'img',caption:$('caption').value}))){$('file').value=$('caption').value='';await load()}
+  $('send').disabled=false;
+};
+if(db)db.auth.onAuthStateChange((e,session)=>{user=session?.user||null;$('login').textContent=user?'Logout':'Login';if(user)$('auth').hidden=true;$('upload').hidden=user?.email!==OWNER;setTimeout(load)});
+</script>
+<script>
+// tap the robot and it talks
+(()=>{const lines=['Hi! Welcome 👋','Play a game 🎮','Follow @Laban_jit 📷','Have a great day ✨'];let n=0,t;
+document.getElementById('buddy').onclick=()=>{const b=document.getElementById('bubble');b.textContent=lines[n++%lines.length];b.style.display='block';clearTimeout(t);t=setTimeout(()=>b.style.display='none',2500)}})();
+</script>
+</body>
+</html>
